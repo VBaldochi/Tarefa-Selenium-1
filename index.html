@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Contador de Cliques</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 2rem; }
+      a { display: inline-block; margin-bottom: 1rem; }
+      #output p { margin: 0.25rem 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Contador de Cliques</h1>
+    <a href="#" id="increment">Incrementador</a>
+
+    <div id="output" aria-live="polite"></div>
+
+    <script>
+      (function(){
+        var counter = 0;
+        var link = document.getElementById('increment');
+        var output = document.getElementById('output');
+
+        link.addEventListener('click', function(e){
+          e.preventDefault();
+          var p = document.createElement('p');
+          p.textContent = counter;
+          output.appendChild(p);
+          counter += 1;
+        });
+      })();
+    </script>
+  </body>
+</html>
